@@ -1,0 +1,39 @@
+@InventoryApi_HostAddress = http://localhost:5102
+
+### Servis sağlık kontrolü (200 OK - Healthy)
+GET {{InventoryApi_HostAddress}}/health
+
+### Tüm ürünleri listele (200 OK)
+GET {{InventoryApi_HostAddress}}/api/inventory
+Accept: application/json
+
+### Tekil ürün sorgula - düşük stoklu PROD-003 (200 OK)
+GET {{InventoryApi_HostAddress}}/api/inventory/PROD-003
+Accept: application/json
+
+### Başarılı stok rezervasyonu (200 OK)
+POST {{InventoryApi_HostAddress}}/api/inventory/reserve
+Content-Type: application/json
+
+{
+  "productId": "PROD-003",
+  "quantity": 1
+}
+
+### Yetersiz stok senaryosu - kalan 1 iken 2 isteme (409 Conflict)
+POST {{InventoryApi_HostAddress}}/api/inventory/reserve
+Content-Type: application/json
+
+{
+  "productId": "PROD-003",
+  "quantity": 2
+}
+
+### Olmayan ürün senaryosu (404 Not Found)
+POST {{InventoryApi_HostAddress}}/api/inventory/reserve
+Content-Type: application/json
+
+{
+  "productId": "PROD-999",
+  "quantity": 1
+}

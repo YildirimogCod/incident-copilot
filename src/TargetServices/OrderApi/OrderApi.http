@@ -1,0 +1,44 @@
+@OrderApi_HostAddress = http://localhost:5101
+
+### Servis sağlık kontrolü (200 OK - Healthy)
+GET {{OrderApi_HostAddress}}/health
+
+### Tüm siparişleri listele (200 OK)
+GET {{OrderApi_HostAddress}}/api/orders
+Accept: application/json
+
+### Başarılı sipariş oluşturma (201 Created)
+POST {{OrderApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": "PROD-003",
+  "quantity": 1
+}
+
+### Yetersiz stok senaryosu (409 Conflict)
+POST {{OrderApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": "PROD-003",
+  "quantity": 5
+}
+
+### Olmayan ürün senaryosu (404 Not Found)
+POST {{OrderApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": "PROD-999",
+  "quantity": 1
+}
+
+### Geçersiz miktar senaryosu (400 Bad Request)
+POST {{OrderApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": "PROD-001",
+  "quantity": 0
+}
